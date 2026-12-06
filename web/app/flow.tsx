@@ -116,21 +116,36 @@ function Diagram({ step }: { step: Step }) {
   return (
     <svg viewBox="0 0 640 420" className={f.diagram} role="img" aria-label={`Flow step ${step.n}: ${step.title}`}>
       <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill="currentColor" />
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="currentColor" opacity="0.55" />
         </marker>
+        <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="420">
+          <stop offset="0%" stopColor={step.dead ? "#fb923c" : "#38bdf8"} />
+          <stop offset="50%" stopColor={step.dead ? "#f43f5e" : "#818cf8"} />
+          <stop offset="100%" stopColor={step.dead ? "#e11d48" : "#c084fc"} />
+        </linearGradient>
+        <filter id="beamGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
       {EDGES.map((e) => {
         const on = step.edges.includes(e);
-        return <path key={e} d={edgePath(e)} className={on ? f.edgeOn : f.edge} markerEnd={on ? "url(#arr)" : undefined} />;
+        return <path key={e} d={edgePath(e)} className={on ? f.edgeTrackOn : f.edge} markerEnd={on ? "url(#arr)" : undefined} />;
       })}
-      {step.edges.map((e, i) => (
-        <g key={`${step.n}-${e}`} className={f.packet}>
-          <circle r="11" />
-          <text textAnchor="middle" dy="4">{step.packet ?? "•"}</text>
-          <animateMotion dur="1.6s" begin={`${i * 0.5}s`} repeatCount="indefinite" path={edgePath(e)} />
-        </g>
-      ))}
+      {step.edges.map((e, i) => {
+        const d = edgePath(e);
+        const delay = `${i * 0.25}s`;
+        return (
+          <g key={`${step.n}-${e}`}>
+            <path d={d} pathLength={100} className={f.beamGlow} stroke="url(#beamGrad)" filter="url(#beamGlow)" style={{ animationDelay: delay }} />
+            <path d={d} pathLength={100} className={f.beam} stroke="url(#beamGrad)" style={{ animationDelay: delay }} />
+          </g>
+        );
+      })}
       {(Object.keys(NODES) as NodeId[]).map((id) => {
         const nd = NODES[id];
         const on = step.nodes.includes(id);

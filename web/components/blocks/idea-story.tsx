@@ -101,7 +101,7 @@ export function IdeaStory({ ensName, pinModel }: IdeaStoryProps) {
       {/* Ambient fluid aura matching the active story pillar */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -right-24 -top-24 size-96 rounded-full transition-all duration-700 ${slide.aura}`}
+        className={`pointer-events-none absolute -left-24 -top-24 size-96 rounded-full transition-all duration-700 ${slide.aura}`}
       />
 
       {/* Left / Right manual intervention buttons */}
@@ -141,7 +141,7 @@ export function IdeaStory({ ensName, pinModel }: IdeaStoryProps) {
                 : { opacity: 0, x: dir * -28 }
             }
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid min-h-[280px] grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12"
+            className="grid h-[560px] grid-cols-1 items-center gap-8 sm:h-[520px] lg:h-[400px] lg:grid-cols-[1fr_1.25fr] lg:gap-12"
           >
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-foreground">

@@ -7,8 +7,15 @@
 .progress span { display: block; height: 100%; background: var(--fg); transition: width 0.5s ease; }
 
 .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
-.edgeOn { stroke: currentColor; stroke-width: 2; fill: none; stroke-dasharray: 6 5; animation: dash 0.8s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -11; } }
+.edgeTrackOn { stroke: color-mix(in srgb, var(--fg) 22%, var(--line)); stroke-width: 1.75; fill: none; }
+.beam { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 26 100; stroke-dashoffset: 26; animation: beam 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.beamGlow { fill: none; stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 26 100; stroke-dashoffset: 26; opacity: 0.45; animation: beam 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes beam {
+  0% { stroke-dashoffset: 26; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
 
 .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; transition: stroke 0.3s, fill 0.3s; }
 .nodeOn rect { stroke: currentColor; stroke-width: 2; fill: var(--card); }
@@ -77,6 +84,6 @@
 .cursor { animation: blink 0.8s steps(2) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .edgeOn, .think, .cursor, .card, .term pre div { animation: none; }
-  .packet { display: none; }
+  .beam, .beamGlow, .think, .cursor, .card, .term pre div { animation: none; }
+  .beam, .beamGlow { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.9; }
 }
