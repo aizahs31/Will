@@ -32,28 +32,29 @@ function Pencil() {
 export function HeartbeatTimeline() {
   const beats = [40, 105, 170];
   const ecg =
-    "M0 46 " +
-    beats.map((x) => `L${x - 8} 46 L${x - 4} 38 L${x} 14 L${x + 4} 62 L${x + 8} 46`).join(" ") +
-    " L360 46";
-  // countdown: full at each beat, linear decay, then decays to 0 at x=300 after the last beat
-  const top = 84, bottom = 118;
-  const saw = `M0 ${top + 14} L${beats[0]} ${top + 22} L${beats[0]} ${top} L${beats[1]} ${top + 10} L${beats[1]} ${top} L${beats[2]} ${top + 10} L${beats[2]} ${top} L300 ${bottom}`;
+    "M0 54 " +
+    beats.map((x) => `L${x - 8} 54 L${x - 4} 46 L${x} 22 L${x + 4} 70 L${x + 8} 54`).join(" ") +
+    " L190 54";
+  // countdown: full at each beat, linear decay, then decays to 0 at fireX after the last beat
+  const top = 144, bottom = 186, fireX = 290;
+  const saw = `M0 ${top + 14} L${beats[0]} ${top + 22} L${beats[0]} ${top} L${beats[1]} ${top + 10} L${beats[1]} ${top} L${beats[2]} ${top + 10} L${beats[2]} ${top} L${fireX} ${bottom}`;
   return (
     <figure className={g.fig}>
-      <svg viewBox="0 0 360 150" className={g.svg} role="img" aria-label="Heartbeats keep resetting the countdown; when they stop, the countdown reaches zero and the will fires.">
-        <text x="0" y="8" className={g.axis}>AGENT HEARTBEAT</text>
-        <path d={ecg} className={g.ecg} />
-        <line x1="190" y1="46" x2="300" y2="46" className={g.flat} />
-        <text x="232" y="38" className={g.badText}>crash · no pulse</text>
+      <svg viewBox="0 0 360 226" className={g.svg} role="img" aria-label="Heartbeats keep resetting the countdown; when they stop, the countdown reaches zero and the will fires.">
+        <text x="0" y="10" className={g.axis}>AGENT HEARTBEAT</text>
+        <path d={ecg} pathLength={100} className={g.ecg} />
+        <line x1="190" y1="54" x2={fireX} y2="54" className={g.flat} />
+        <text x="240" y="44" textAnchor="middle" className={g.badText}>crash · no pulse</text>
         {beats.map((x) => (
-          <text key={x} x={x} y="76" textAnchor="middle" className={g.axis}>♥ reset</text>
+          <text key={x} x={x} y="92" textAnchor="middle" className={g.axis}>♥ reset</text>
         ))}
-        <text x="0" y={top - 2} className={g.axis}>TIME LEFT</text>
+        <text x="0" y={top - 12} className={g.axis}>TIME LEFT</text>
         <line x1="0" y1={bottom} x2="360" y2={bottom} className={g.base} />
         <path d={saw} className={g.saw} />
-        <circle cx="300" cy={bottom} r="9" className={g.fire} />
-        <text x="300" y={bottom + 4} textAnchor="middle" className={g.fireText}>⚡</text>
-        <text x="300" y="144" textAnchor="middle" className={g.axisStrong}>network fires executeWill()</text>
+        <g transform={`translate(${fireX - 11} ${bottom - 21}) scale(0.0215)`} fill="#ffffff">
+          <path d="M193 796c0 17.7 14.3 32 32 32h574c17.7 0 32-14.3 32-32V563c0-176.2-142.8-319-319-319S193 386.8 193 563v233zm23.9-485.5l39.6-39.6c3.1-3.1 3.1-8.2 0-11.3l-67.9-67.9a8.03 8.03 0 0 0-11.3 0l-39.6 39.6a8.03 8.03 0 0 0 0 11.3l67.9 67.9c3.1 3.1 8.1 3.1 11.3 0zm669.6-79.2l-39.6-39.6a8.03 8.03 0 0 0-11.3 0l-67.9 67.9a8.03 8.03 0 0 0 0 11.3l39.6 39.6c3.1 3.1 8.2 3.1 11.3 0l67.9-67.9c3.1-3.2 3.1-8.2 0-11.3zM832 892H192c-17.7 0-32 14.3-32 32v24c0 4.4 3.6 8 8 8h688c4.4 0 8-3.6 8-8v-24c0-17.7-14.3-32-32-32zM484 180h56c4.4 0 8-3.6 8-8V76c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v96c0 4.4 3.6 8 8 8z" />
+        </g>
+        <text x={fireX} y="214" textAnchor="middle" className={g.axisStrong}>network fires executeWill()</text>
       </svg>
     </figure>
   );
@@ -75,14 +76,29 @@ export function SealedEnvelopeTimeline() {
           <g key={c.title}>
             <text x={c.x} y="10" textAnchor="middle" className={g.axis}>{c.title}</text>
             {i === 1 ? (
-              <g transform={`translate(${c.x - 18} 34)`} className={g.stroke}>
-                <path d="M2 10h28l-6-6M34 26H6l6 6" fill="none" />
+              <g transform={`translate(${c.x - 17.6} 34) scale(2.2)`}>
+                <rect x="-2" y="-2" width="20" height="20" rx="2" fill="var(--bg)" />
+                <path fill="currentColor" d="M16 5v2h-13v2l-3-3 3-3v2z" />
+                <path fill="currentColor" d="M0 12v-2h13v-2l3 3-3 3v-2z" />
+              </g>
+            ) : c.seal ? (
+              <g transform={`translate(${c.x - 17.6} 34) scale(2.2)`}>
+                <rect x="-2" y="-2" width="20" height="20" rx="2" fill="var(--bg)" />
+                <path fill="currentColor" d="M0 3h16v2.4l-8 4-8-4z" />
+                <path fill="currentColor" d="M0 14l5.5-4.8 2.5 1.4 2.5-1.4 5.5 4.8z" />
+                <path fill="currentColor" d="M4.6 8.8l-4.6-2.3v6.5z" />
+                <path fill="currentColor" d="M11.4 8.8l4.6-2.3v6.5z" />
               </g>
             ) : (
-              <g transform={`translate(${c.x - 20} 36)`} className={g.stroke}>
-                <rect x="0" y="0" width="40" height="28" rx="2" fill="var(--bg)" />
-                {c.seal ? <path d="M0 0l20 16L40 0" fill="none" /> : <path d="M0 0l20-14L40 0" fill="none" />}
-                {c.seal && <circle cx="20" cy="16" r="4" className={g.sealDot} />}
+              <g transform={`translate(${c.x - 17.6} 34) scale(2.2)`}>
+                <rect x="-2" y="-2" width="20" height="20" rx="2" fill="var(--bg)" />
+                <path fill="currentColor" d="M14 3.7v3.7l2-1v-1.4z" />
+                <path fill="currentColor" d="M2 3.8l-2 1.2v1.5l2 1z" />
+                <path fill="currentColor" d="M11.2 2l-3.2-2-3.2 2z" />
+                <path fill="currentColor" d="M13 3h-10v4.9l3.4 1.7 1.6-1.2 1.6 1.2 3.4-1.7z" />
+                <path fill="currentColor" d="M16 7.6l-5.5 2.7 5.5 4.4z" />
+                <path fill="currentColor" d="M8 9.6l-8 6.4h16z" />
+                <path fill="currentColor" d="M5.5 10.3l-5.5-2.7v7.1z" />
               </g>
             )}
             <text x={c.x} y="92" textAnchor="middle" className={g.axis}>PUBLIC SEES</text>

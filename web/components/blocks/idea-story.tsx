@@ -19,7 +19,7 @@ interface IdeaStoryProps {
 const SLIDES = [
   {
     id: "will",
-    kicker: "01 / 03 · Last Will",
+    kicker: "Last Will",
     title: "The agent must check in every minute.",
     body: "If it ever stops, the blockchain itself—not a server we run—moves the money to safety and hands it back to the owner.",
     aura: "bg-[radial-gradient(circle,rgba(244,63,94,0.16)_0%,transparent_70%)]",
@@ -27,7 +27,7 @@ const SLIDES = [
   },
   {
     id: "sealed",
-    kicker: "02 / 03 · Sealed decisions",
+    kicker: "Sealed decisions",
     title: "Every decision is published as a sealed envelope first.",
     body: "A hash goes to HCS before the trade and is opened only after it settles. Fully auditable, and nobody can trade ahead of it.",
     aura: "bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,transparent_70%)]",
@@ -35,7 +35,7 @@ const SLIDES = [
   },
   {
     id: "pin",
-    kicker: "03 / 03 · Brain Pin",
+    kicker: "Brain Pin",
     title: "Its public ENS name records which brain it runs.",
     body: "The agent can't edit those owner-locked records—it can only update agent.status. Any silent model or prompt swap shows instantly.",
     aura: "bg-[radial-gradient(circle,rgba(139,92,246,0.16)_0%,transparent_70%)]",
@@ -144,10 +144,6 @@ export function IdeaStory({ ensName, pinModel }: IdeaStoryProps) {
             className="grid h-[560px] grid-cols-1 items-center gap-8 sm:h-[520px] lg:h-[400px] lg:grid-cols-[1fr_1.25fr] lg:gap-12"
           >
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-foreground">
-                <span className={`size-1.5 rounded-full ${slide.dot}`} />
-                {slide.kicker}
-              </div>
               <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {slide.title}
               </h3>
