@@ -1,5 +1,5 @@
 // Code references shown on /demo. If you move code, update the line numbers here.
-export const REPO_URL = "https://github.com/aizahs31/Wall";
+export const REPO_URL = "https://github.com/aizahs31/Will";
 export const BRANCH = "main";
 export const link = (path: string, line?: number) => `${REPO_URL}/blob/${BRANCH}/${path}${line ? `#L${line}` : ""}`;
 

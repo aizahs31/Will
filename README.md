@@ -39,7 +39,10 @@ cd ../web && npm install && npm run dev   # http://localhost:3000/?name=<your-na
 
 ## How the agent decides
 
-To be completed: describe the data, features, prompt, schema, fallback and caps (see `../PRD.md` §5.20).
+1. **Market data (`agent/src/market.ts`):** Fetches live HBAR/USD market data (CoinGecko, with Binance fallback) and computes short-term volatility ratio (`volRatio`) and 1-hour momentum (`mom1h`).
+2. **Prompt & schema (`agent/src/brain.ts`, `agent/prompts/system.md`):** Sends `{ market, portfolio: { safePct } }` to Gemini (`temperature: 0`, `responseMimeType: "application/json"`) with a strict Zod schema requiring `targetSafePct` (`0–100`), `confidence` (`0–1`), and `reason`. The `keccak256` of `prompts/system.md` is pinned on ENS as `agent.prompt-hash`.
+3. **Fallback (`rules-v1`):** If the LLM call fails after one retry (e.g. rate limit / 503), it falls back to deterministic rules: move to `70%` safe when `volRatio > 1.3`, `20%` safe when `volRatio < 0.8 && mom1h > 0`, otherwise hold.
+4. **Onchain caps (`contracts/contracts/WillVault.sol`):** Regardless of what the model returns, `WillVault` enforces a `30%` max trade size per rebalance, `2%` max slippage, and `48` trades/day, and the agent can never withdraw.
 
 ## Notes
 

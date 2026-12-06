@@ -265,14 +265,44 @@ function RefList({ refs }: { refs: Ref[] }) {
   );
 }
 
+const PROBLEM_CYCLE_MS = 5000;
+
 // ---------------- page ----------------
 export default function Demo() {
   const [shot, setShot] = useState<keyof typeof SHOTS | null>(null);
+  const problemRef = useRef<HTMLElement | null>(null);
+  const [problemInView, setProblemInView] = useState(false);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [problemActive, setProblemActive] = useState(0);
+  const problemVisible = problemInView && tabVisible;
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add(s.in)), { threshold: 0.08 });
     document.querySelectorAll(`.${s.reveal}`).forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+  useEffect(() => {
+    const el = problemRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setProblemInView(entry.isIntersecting),
+      { threshold: 0.75 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const onVis = () => setTabVisible(!document.hidden);
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+  useEffect(() => {
+    if (!problemVisible) return;
+    const id = window.setTimeout(() => {
+      setProblemActive((i) => (i + 1) % PROBLEM_STATS.length);
+    }, PROBLEM_CYCLE_MS);
+    return () => window.clearTimeout(id);
+  }, [problemVisible, problemActive]);
 
   return (
     <main className={s.page}>
@@ -300,9 +330,10 @@ export default function Demo() {
       <Section id="problem" n="01" label="The problem">
         <p className={s.lead}>People are handing AI agents real money to trade with. Builders quietly assume three things that turn out to be false. Hover a card.</p>
         <FluidAuraStats
+          ref={problemRef}
           className={s.stats}
           items={PROBLEM_STATS}
-          defaultActiveIndex={-1}
+          defaultActiveIndex={problemVisible ? problemActive : -1}
         />
         <Eli5>You gave a robot your piggy bank. Three things can go wrong: it falls asleep with its hand on the money, it shouts its next move so others can cut in line, or someone secretly swaps its brain while it keeps the same name.</Eli5>
       </Section>
