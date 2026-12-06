@@ -1,0 +1,29 @@
+{
+  "name": "will-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node src/selftest.ts",
+    "start": "node src/main.ts",
+    "once": "node src/main.ts --once",
+    "topic": "node src/createTopic.ts",
+    "agent-account": "node src/createAgentAccount.ts",
+    "hash": "node src/hash.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@hashgraph/sdk": "^2.81.0",
+    "ethers": "^6.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

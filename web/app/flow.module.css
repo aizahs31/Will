@@ -1,0 +1,82 @@
+/* ---------- scrollytelling flow ---------- */
+.story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; margin-top: 20px; }
+.stage { position: sticky; top: 64px; align-self: start; border: 1px solid var(--line); background: var(--bg); }
+.stageHead { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--muted); }
+.diagram { display: block; width: 100%; height: auto; color: var(--fg); padding: 8px; }
+.progress { height: 3px; background: var(--line); }
+.progress span { display: block; height: 100%; background: var(--fg); transition: width 0.5s ease; }
+
+.edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.edgeOn { stroke: currentColor; stroke-width: 2; fill: none; stroke-dasharray: 6 5; animation: dash 0.8s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -11; } }
+
+.node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; transition: stroke 0.3s, fill 0.3s; }
+.nodeOn rect { stroke: currentColor; stroke-width: 2; fill: var(--card); }
+.nodeDead rect { stroke: var(--bad); stroke-dasharray: 4 3; fill: color-mix(in srgb, var(--bad) 8%, var(--bg)); }
+.nodeDead .nodeLabel, .nodeDead .nodeSub { fill: var(--bad); }
+.nodeLabel { font-size: 13px; font-weight: 600; fill: var(--fg); }
+.nodeSub { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); letter-spacing: 0.04em; }
+.node { transition: opacity 0.3s; }
+.think { fill: var(--ok); animation: blink 0.6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.packet circle { fill: var(--fg); }
+.packet text { fill: var(--bg); font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+
+.steps { display: flex; flex-direction: column; gap: 0; padding-bottom: 30vh; }
+.step { min-height: 62vh; padding: 20px 0 20px 20px; border-left: 2px solid var(--line); opacity: 0.35; transition: opacity 0.4s, border-color 0.4s; }
+.stepOn { opacity: 1; border-left-color: var(--fg); }
+.stepN { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
+.step h3 { font-size: 1.35rem; margin: 4px 0 8px; letter-spacing: -0.01em; }
+.step p { margin: 0 0 10px; }
+.eli { font-size: 0.9rem; color: var(--muted); padding: 8px 10px; border: 1px dashed var(--line); }
+.eli b { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; color: var(--fg); margin-right: 6px; }
+
+.thumb { display: block; width: 100%; margin-top: 12px; padding: 0; border: 1px solid var(--line); background: var(--card); cursor: zoom-in; text-align: left; color: var(--fg); overflow: hidden; }
+.thumb img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 520; object-fit: cover; object-position: top; transition: transform 0.4s ease; }
+.thumb:hover img { transform: scale(1.03); }
+.thumb span { display: block; padding: 8px 10px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; gap: 0; }
+  .stage { top: 44px; z-index: 5; }
+  .step { min-height: auto; padding: 24px 0 24px 16px; margin-top: 8px; }
+  .steps { padding-bottom: 0; }
+}
+
+/* ---------- gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 16px; }
+.card { margin: 0; background: var(--bg); display: flex; flex-direction: column; animation: rise 0.6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cardImg { padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--card); cursor: zoom-in; overflow: hidden; }
+.cardImg img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: transform 0.5s ease; }
+.cardImg:hover img { transform: scale(1.04); }
+.card figcaption { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 16px; font-size: 0.88rem; }
+.card figcaption span { color: var(--muted); }
+.card figcaption a { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.lightbox { max-width: min(1200px, 94vw); width: 100%; padding: 0; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.7); backdrop-filter: blur(2px); }
+.lbInner img { display: block; width: 100%; height: auto; }
+.lbInner p { margin: 0; padding: 10px 14px 14px; font-size: 0.9rem; color: var(--muted); }
+.lbHead { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.lbHead button { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+
+/* ---------- terminals ---------- */
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 16px; }
+.term { background: #0b0b0d; color: #e4e4e7; border: 1px solid #27272a; border-radius: 8px; overflow: hidden; min-height: 220px; }
+.termHead { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #27272a; font-family: var(--font-mono); font-size: 10px; color: #a1a1aa; }
+.termHead i { width: 9px; height: 9px; border-radius: 50%; background: #3f3f46; }
+.termHead span { margin-left: 8px; }
+.term pre { margin: 0; padding: 12px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+.term pre div { animation: fadeIn 0.25s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+.cmd { color: #fafafa; font-weight: 600; }
+.good { color: #4ade80; }
+.warn { color: #facc15; }
+.cursor { animation: blink 0.8s steps(2) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeOn, .think, .cursor, .card, .term pre div { animation: none; }
+  .packet { display: none; }
+}

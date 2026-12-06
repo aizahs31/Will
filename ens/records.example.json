@@ -1,0 +1,13 @@
+{
+  "will.vault": "0x<VAULT_ADDRESS>",
+  "will.ttl": "300",
+  "will.beneficiary": "0x<OWNER_EVM_ADDRESS>",
+  "will.safe-token": "0x0000000000000000000000000000000000120f46",
+  "hcs.topic": "0.0.<TOPIC>",
+  "agent.model": "gemini-3.8-flash",
+  "agent.model-fallback": "rules-v1",
+  "agent.prompt-hash": "0x<from: cd agent && npm run hash>",
+  "agent-context": "Will: Hedera DeFi agent with an onchain dead-man unwind (HIP-1215). Decisions are commit-revealed on HCS.",
+  "agent-endpoint": "https://<your-app>.vercel.app/api/status?name=<name>.eth",
+  "url": "https://<your-app>.vercel.app/?name=<name>.eth"
+}

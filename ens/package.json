@@ -1,0 +1,25 @@
+{
+  "name": "will-ens",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "mint": "node src/mint.ts",
+    "records": "node src/records.ts",
+    "grant": "node src/grantAgent.ts",
+    "status": "node src/agentStatus.ts",
+    "read": "node src/read.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

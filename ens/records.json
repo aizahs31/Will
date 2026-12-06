@@ -1,0 +1,11 @@
+{
+  "will.vault": "0x85bAD317aF465a4b3189868472CB0F29a6e2E39A",
+  "will.ttl": "300",
+  "will.beneficiary": "0x8a3561d2196D8191860e95c67E6e56b566e3D115",
+  "will.safe-token": "0x0000000000000000000000000000000000120f46",
+  "hcs.topic": "0.0.11734590",
+  "agent.model": "gemini-3.8-flash",
+  "agent.model-fallback": "rules-v1",
+  "agent.prompt-hash": "0x830e142dea35f59ac9c4e73ba4b61c7a60063aba73683bb39030046504f64167",
+  "agent-context": "Will: Hedera DeFi agent with an onchain dead-man unwind (HIP-1215). Decisions are commit-revealed on HCS."
+}
