@@ -5,9 +5,10 @@ import dynamic from "next/dynamic";
 import { keccak256, toUtf8Bytes, hexlify, randomBytes } from "ethers";
 import s from "./demo.module.css";
 import { FluidAuraStats, type FluidStatItem } from "@/components/ui/fluid-aura-stats";
-import { HEDERA_REFS, ENS_REFS, REPO_URL, link, type Ref } from "./refs";
+import { IdeaStory } from "@/components/blocks/idea-story";
+import { REPO_URL } from "./refs";
 import { FlowStory, Gallery, Lightbox, Terminals, SHOTS } from "./flow";
-import { Eli5, HeartbeatTimeline, SealedEnvelopeTimeline, NameTag, Roles, BeforeAfter } from "./infographics";
+import { Roles, BeforeAfter } from "./infographics";
 
 // Client-only: the footer reads the clock and canvas APIs, which cannot run during prerender.
 const AsciiEditorialShowcase = dynamic(() => import("@/components/ui/ascii-footer"), { ssr: false });
@@ -249,22 +250,6 @@ function LivePanel() {
   );
 }
 
-// ---------------- code refs ----------------
-function RefList({ refs }: { refs: Ref[] }) {
-  return (
-    <div className={s.refs}>
-      {refs.map((r, i) => (
-        <details key={r.title} className={s.ref}>
-          <summary><i>{String(i + 1).padStart(2, "0")}</i><b>{r.title}</b><span>{r.path}:{r.line}</span></summary>
-          <p>{r.why}</p>
-          <pre><code>{r.code}</code></pre>
-          <a href={link(r.path, r.line)} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
-        </details>
-      ))}
-    </div>
-  );
-}
-
 const PROBLEM_CYCLE_MS = 5000;
 
 // ---------------- page ----------------
@@ -309,7 +294,7 @@ export default function Demo() {
       <nav className={`${s.rule} ${s.navwrap}`}>
         <div className={`${s.rail} ${s.nav}`}>
           <b>WILL</b>
-          <span className={s.navlinks}><a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#flow">Flow</a><a href="#how">Try</a><a href="#proof">Proof</a><a href="#live">Live</a><a href="#judges">Judges</a></span>
+          <span className={s.navlinks}><a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#flow">Flow</a><a href="#how">Try</a><a href="#proof">Proof</a><a href="#live">Live</a></span>
         </div>
       </nav>
 
@@ -320,7 +305,6 @@ export default function Demo() {
           <p className={s.kicker}>ETHGlobal Agentic Markets · Hedera × ENS</p>
           <h1 className={s.outline}>WILL</h1>
           <p className={s.lead}>An AI trading agent that <b>dies safely</b>, <b>logs privately</b>, and <b>pins its brain</b>.</p>
-          <Eli5>A robot trades your money. If the robot ever goes quiet, the blockchain hands your money back by itself. Nobody has to notice, and no server has to be up.</Eli5>
           <BeforeAfter />
           <p className={s.muted} style={{ marginTop: 16 }}>A 3-minute scroll. No crypto background needed.</p>
         </div>
@@ -335,33 +319,13 @@ export default function Demo() {
           items={PROBLEM_STATS}
           defaultActiveIndex={problemVisible ? problemActive : -1}
         />
-        <Eli5>You gave a robot your piggy bank. Three things can go wrong: it falls asleep with its hand on the money, it shouts its next move so others can cut in line, or someone secretly swaps its brain while it keeps the same name.</Eli5>
       </Section>
       <Stripe />
 
       <Section id="idea" n="02" label="The idea">
         <p className={s.lead}>Give the agent a <b>will</b>, like a person&apos;s.</p>
-        <div className={s.cells}>
-          <div className={s.cell}>
-            <div className={s.k}>01 · Last Will</div>
-            <p>The agent must check in every minute. If it ever stops, the blockchain itself, not a server we run, moves the money to safety and hands it back to the owner.</p>
-            <HeartbeatTimeline />
-            <Eli5>Like the pedal a train driver must keep pressing. Let go, and the train brakes on its own.</Eli5>
-          </div>
-          <div className={s.cell}>
-            <div className={s.k}>02 · Sealed decisions</div>
-            <p>Every decision is published as a sealed envelope first (a hash) and opened only after the trade is done. It&apos;s fully auditable, and nobody can trade ahead of it.</p>
-            <SealedEnvelopeTimeline />
-            <Eli5>Write your guess on paper, fold it, and hand it in. Open it only after the game ends, so nobody can copy you, but everyone can check you didn&apos;t change it.</Eli5>
-          </div>
-          <div className={s.cell}>
-            <div className={s.k}>03 · Brain Pin</div>
-            <p>The agent&apos;s public name, <b>{ENS_NAME}</b>, records which AI model and instructions it runs. The agent can&apos;t edit those records, so any brain swap shows instantly.</p>
-            <NameTag name={ENS_NAME} model={PIN_MODEL} promptHash="0x830e14…4167" vault="0x85bA…E39A" />
-            <Eli5>A name tag the agent wears, but only its parent can write on it. The agent may only update one line: &ldquo;I&apos;m alive.&rdquo;</Eli5>
-          </div>
-        </div>
-        <div className={s.k} style={{ marginTop: 24 }}>Who can do what</div>
+        <IdeaStory ensName={ENS_NAME} pinModel={PIN_MODEL} />
+        <div className={s.k} style={{ marginTop: 32 }}>Who can do what</div>
         <Roles />
         <dl className={s.gloss}>
           <div><dt>Hedera</dt><dd>a fast, cheap public blockchain</dd></div>
@@ -380,14 +344,12 @@ export default function Demo() {
 
       <Section id="how" n="04" label="Try it yourself" mark="SIM.LIVE">
         <p className={s.lead}>A simulation of the real system. Step through one decision, then break things.</p>
-        <Eli5>Press Start to watch the robot think, seal its choice, trade, open the envelope and say &ldquo;I&apos;m alive.&rdquo; Then press Kill and watch the blockchain take over.</Eli5>
         <Simulation />
       </Section>
       <Stripe />
 
       <Section id="proof" n="05" label="Proof: it really ran" mark="TESTNET">
         <p className={s.lead}>Not a mockup. These are real terminal runs from building this, and screenshots of the resulting transactions on HashScan and records on the ENS app. Click any screenshot to enlarge it.</p>
-        <Eli5>Like the receipts after shopping: each picture is the official record that something really happened.</Eli5>
         <Terminals />
         <Gallery onOpen={setShot} />
       </Section>
@@ -395,45 +357,7 @@ export default function Demo() {
 
       <Section id="live" n="06" label="Live on testnet" mark="HEDERA.296">
         <p className={s.lead}>This isn&apos;t a mock. The panel below reads the real vault on Hedera testnet and the real decision log, starting only from the name {ENS_NAME}.</p>
-        <Eli5>This is the real piggy bank right now. We typed one name, and the page found everything else by itself.</Eli5>
         <LivePanel />
-      </Section>
-      <Stripe />
-
-      <Section id="judges" n="07" label="For ETHGlobal judges" mark="PRIZES">
-        <p className={s.lead}>Partner prizes we&apos;re targeting, what each asks for, and where it lives in the code.</p>
-
-        <div className={s.track}>
-          <div className={s.trackhead}><span>Hedera</span><span>Smartest DeFi Agent</span></div>
-          <ul className={s.check}>
-            <li><b>An AI agent decides and executes DeFi actions on Hedera:</b> swaps on SaucerSwap through the vault, sized from live market volatility.</li>
-            <li><b>Guardrails enforced onchain:</b> per-trade cap, slippage limit, daily limit, and the agent can&apos;t withdraw.</li>
-            <li><b>HCS audit trail</b>, made safe with commit-reveal so it doesn&apos;t leak trades.</li>
-            <li><b>Novel and Hedera-native:</b> the dead-man unwind uses HIP-1215 scheduled contract calls. The network fires it, so no keeper is needed.</li>
-          </ul>
-          <RefList refs={HEDERA_REFS} />
-        </div>
-
-        <div className={s.track}>
-          <div className={s.trackhead}><span>ENS</span><span>Best Integration of AI Agents with ENSv2</span></div>
-          <ul className={s.check}>
-            <li><b>ENS is the agent&apos;s identity and control plane</b>, not decoration: vault, log topic, TTL, beneficiary and brain pin all live in {ENS_NAME}&apos;s records.</li>
-            <li><b>ENSv2 Permissioned Resolver, per-record roles:</b> the agent can write <code>agent.status</code> and nothing else.</li>
-            <li><b>No hard-coded values:</b> the live page and dashboard resolve everything from the name.</li>
-            <li><b>Live demo link:</b> this site.</li>
-          </ul>
-          <RefList refs={ENS_REFS} />
-        </div>
-
-        <div className={s.track}>
-          <div className={s.trackhead}><span>Honest limits</span><span>Read before judging</span></div>
-          <ul className={s.check}>
-            <li>Testnet only. The safe asset is SAUCE because SaucerSwap testnet has no HBAR/USDC pool; on mainnet it would be USDC.</li>
-            <li>Decisions use real market data, but execute against the testnet pool.</li>
-            <li>Brain Pin checks the model the agent <i>reports</i>. Without a TEE it&apos;s a strong signal, not cryptographic proof.</li>
-            <li>The slippage check uses the pool&apos;s spot price; production would use a TWAP or oracle.</li>
-          </ul>
-        </div>
       </Section>
 
       <Lightbox shot={shot} onClose={() => setShot(null)} />
@@ -446,7 +370,7 @@ export default function Demo() {
           { label: "Home", href: "/" },
           { label: "Dashboard", href: `/dashboard?name=${ENS_NAME}` },
           { label: "How it works", href: "#how" },
-          { label: "For judges", href: "#judges" },
+          { label: "For judges", href: "/judges" },
         ]}
         connectLinks={[
           { label: "GitHub", href: REPO_URL, external: true },
